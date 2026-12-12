@@ -6,6 +6,17 @@ Dates are when the change went live. Commit IDs link each entry to the code.
 
 ---
 
+## v1.10 · 12 Dec 2026 · The button sits above the box
+`8147483`
+
+### Changed
+- **The squiggle button no longer sits on my text.**
+  Noticed: in a small message box the button appeared right where I was typing, so I could not see what I was writing. Dragging it away (v1.9) helped, but I had to do it again in every box.
+  Cause: its default spot was inside the text box, at the right end, which is exactly where a line of text runs to.
+  Change: in small boxes (chat fields, search bars, short forms) the button now floats above the top-right corner, outside the box, with a clear gap. If the box is at the very top of the screen it goes below instead. Tall boxes such as an e-mail body keep the old spot inside the bottom-right corner, because above them there is usually a toolbar. Dragging still works, and the menu item is now "Put the button back in its usual spot".
+- **The distance can be adjusted without a new build.**
+  `defaults write local.untangle buttonGap 40` sets how far above the box it floats (24 by default), `buttonShift` moves it sideways.
+
 ## v1.9 · 28 Nov 2026 · A button I can move
 `bb10fa6`
 
