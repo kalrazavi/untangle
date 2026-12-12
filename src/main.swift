@@ -1041,7 +1041,7 @@ enum Focus {
 
 // MARK: - Floating button -------------------------------------------------------------------
 
-/// A small round button that sits in the corner of the text box you are typing in.
+/// A small round button that sits just above the text box you are typing in (inside the corner of a tall one).
 /// Click it to untangle that text.
 final class BubbleView: NSView {
     var onClick: (() -> Void)?
@@ -1117,7 +1117,7 @@ final class BubbleView: NSView {
         fix.target = self; teach.target = self; settings.target = NSApp.delegate
         menu.addItem(fix); menu.addItem(teach)
         if moved {
-            let back = NSMenuItem(title: "Put the button back in its corner", action: #selector(menuReset), keyEquivalent: "")
+            let back = NSMenuItem(title: "Put the button back in its usual spot", action: #selector(menuReset), keyEquivalent: "")
             back.target = self
             menu.addItem(back)
         }
@@ -1131,11 +1131,24 @@ final class BubbleView: NSView {
 
 let bubbleSize: CGFloat = 26
 
-/// Where the button goes for a given text box: inside its bottom-right corner
-/// (or centred at the right end of a one-line box).
-func bubbleOrigin(for box: NSRect) -> NSPoint {
-    let y = box.height < 44 ? box.midY - bubbleSize / 2 : box.minY + 6
-    return NSPoint(x: box.maxX - bubbleSize - 6, y: y)
+/// Where the button goes for a given text box. Small boxes (chat fields, search bars, short forms):
+/// just above the box's top-right corner, outside it, so it never covers what is being typed
+/// (below the box when there is no room above). Tall boxes (an e-mail body, a document):
+/// inside the bottom-right corner, because "above" would land on a toolbar there.
+let bubbleTallBox: CGFloat = 200
+/// How far above the box the button floats, and how far it is pushed sideways (plus = right).
+/// Tunable without a rebuild: defaults write local.untangle buttonGap 40 / buttonShift 30.
+var bubbleGap: CGFloat { (UserDefaults.standard.object(forKey: "buttonGap") as? NSNumber).map { CGFloat(truncating: $0) } ?? 24 }
+var bubbleShift: CGFloat { (UserDefaults.standard.object(forKey: "buttonShift") as? NSNumber).map { CGFloat(truncating: $0) } ?? 0 }
+func bubbleOrigin(for box: NSRect, visible: NSRect? = nil, gap: CGFloat? = nil, shift: CGFloat? = nil) -> NSPoint {
+    if box.height >= bubbleTallBox { return NSPoint(x: box.maxX - bubbleSize - 6, y: box.minY + 6) }
+    let gap = gap ?? bubbleGap
+    let x = box.maxX - bubbleSize - 6 + (shift ?? bubbleShift)
+    let centre = NSPoint(x: box.midX, y: box.midY)
+    let vis = visible ?? (NSScreen.screens.first(where: { $0.frame.contains(centre) }) ?? NSScreen.main)?.visibleFrame
+    let above = box.maxY + gap
+    if let vis = vis, above + bubbleSize > vis.maxY { return NSPoint(x: x, y: box.minY - bubbleSize - gap) }
+    return NSPoint(x: x, y: above)
 }
 
 /// Keeps the button fully on a screen, so it can never be dragged out of reach.
@@ -1907,6 +1920,13 @@ if args.count >= 2, args[1] == "--selftest" {
     print("\nINSERT/DELETE:\n" + describe(diffPieces("I think we should go now but the the plan is not ready", "I think we should go now, but the plan is not ready.")))
     let basic = Engine.basic(sampleBefore)
     print("\nBASIC ENGINE:\n" + describe(diffPieces(sampleBefore, basic)))
+    // Button spot: above a small box, below it when the box touches the top of the screen, inside a tall box.
+    let vis = NSRect(x: 0, y: 0, width: 1440, height: 875)
+    let small = bubbleOrigin(for: NSRect(x: 400, y: 100, width: 600, height: 36), visible: vis, gap: 24, shift: 0)
+    let top = bubbleOrigin(for: NSRect(x: 400, y: 835, width: 600, height: 36), visible: vis, gap: 24, shift: 0)
+    let tall = bubbleOrigin(for: NSRect(x: 400, y: 100, width: 600, height: 500), visible: vis)
+    let spotOK = small == NSPoint(x: 968, y: 160) && top == NSPoint(x: 968, y: 785) && tall == NSPoint(x: 968, y: 106)
+    print("\nBUTTON SPOT: \(spotOK ? "ok" : "WRONG") small \(small) top \(top) tall \(tall)")
     if args.count >= 3, args[2] == "--api" {
         // Checks the connection only: sends a deliberately invalid key and prints the reply.
         let sem = DispatchSemaphore(value: 0)
