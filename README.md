@@ -1,4 +1,4 @@
-# Untangle
+# Untangle: AI proofreader for Mac, in English and German
 
 **Fixes the typos. Keeps your voice.**
 
@@ -79,6 +79,10 @@ To check the diff logic and Basic mode:
 ## How it was made
 
 I am not a programmer. I decided what the app should do, wrote the rules it has to follow, and tested it in my real conversations until it stopped changing my tone. An AI coding assistant (Claude Code) wrote the Swift.
+
+## About the author
+
+Built by **Ali Razavi**, an AI implementation and customer success specialist working with voice AI and AI agents. More of my apps are on [my GitHub profile](https://github.com/kalrazavi), and you can find me on [LinkedIn](https://www.linkedin.com/in/ali-razavi-k/).
 
 ## Changelog
 Every version of Untangle and every bug I found and had fixed. Nothing here worked perfectly out of the box: I used each build on my own messages, found what was wrong, worked out what it should do instead, and had it fixed. Each fix lists what I noticed, why it happened, and what changed.
