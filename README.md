@@ -106,19 +106,14 @@ Dates are when the change went live. Commit IDs link each entry to the code.
   Noticed: in a small text box the button sat on top of what I was writing.
   Change: it still appears in its usual corner, but I can now drag it anywhere on the screen. It stays there while I keep typing in that box. When I leave the box it is back in its corner the next time, and the right-click menu has "Put the button back in its corner". A normal click still untangles; a drag never triggers a fix by accident.
 
-### v1.8 · 26 Nov 2026 · "id" and "ill"
-`c9157e5`
+### v1.7 to v1.8 · 26 Nov 2026
+Commits: `c9157e5`, `54678c2`
 
 #### Fixed
 - **"id say" and "ill call you" sometimes stayed lowercase.**
   Noticed: after v1.7, "I'd" and "I'll" typed without the apostrophe were only capitalised some of the time.
   Cause: these two were left to the model alone, because "id" and "ill" are also real words, and the model is not consistent.
   Fix: the app now decides them itself from the words around them. "id say 20 min" becomes "I'd say 20 min" and "ill call you tomorrow" becomes "I'll call you tomorrow", while "the id on my badge", "im ill today" and "the ill guy" stay as they are.
-
-### v1.7 · 26 Nov 2026 · Capital "I", and emails about proofreading
-`54678c2`
-
-#### Fixed
 - **An email came back untouched although it was full of typos.**
   Noticed: I wrote a fast email in Gmail, clicked the squiggle three times, and nothing visible changed.
   Cause: the email itself talked about proofreading ("take it and fix it, without changing the meaning of my words"). The model took that as a reason to hold back and returned the whole text as typed. Each paragraph on its own was corrected fine.
@@ -128,14 +123,11 @@ Dates are when the change went live. Commit IDs link each entry to the code.
 #### Added
 - **The pronoun "I" is always a capital.** Also in my all-lowercase chat style: "i think im late, ive got a call" becomes "I think I'm late, I've got a call". It reads the context, so "option i", "i.e.", the German "im", "the id on my badge" and "the ill guy" stay as they are. The model does not follow this every time, so the app also checks the answer itself and capitalises any clear case that slipped through.
 
-### v1.6 · 25 Nov 2026 · Show in menu bar, on or off
-`0873f1e`
+### v1.5 to v1.6 · 25 Nov 2026
+Commits: `0873f1e`, `8a62f9d`
 
 #### Added
 - **"Show in menu bar" tick box.** I wanted the menu bar to stay tidy, so the icon can now be switched off; Untangle then opens from Applications. It is on by default and takes effect at once, without a restart. With the icon off, the settings card opens as a small window whenever I open Untangle again from Applications or Spotlight, and a line on the card says how to get back to it. The squiggle's right-click menu also has "Settings…" now, which opens the card either way. Starting at login stays silent in both cases.
-
-### v1.5 · 25 Nov 2026 · No more password prompts at start-up
-`8a62f9d`
 
 #### Fixed
 - **Untangle asked for my Mac password twice on the first use after every restart.**
@@ -143,49 +135,11 @@ Dates are when the change went live. Commit IDs link each entry to the code.
   Cause: the Keychain entry holding my Claude key trusted only the very first build that saved it. Every later build counted as a stranger, which gets two prompts (one for the entry, one for its "partition" list), and "Allow" is forgotten when the app quits.
   Fix: each build now keeps its own copy of the key. A new build asks once, saves its own copy, and is silent from then on. Two parts of the app reading the key at the same moment can no longer cause two prompts. Builds are also signed with my own local certificate, so the Accessibility switch survives rebuilds.
 
-### v1.4 · 22 Nov 2026 · Teach, and back to the cheaper model
-`5fdd4e7`
-
-#### Added
-- **Teach.** After I correct Untangle's result by hand, I right-click or hold the squiggle and pick "Teach". Untangle compares its own result with my version and keeps each difference as a lesson that is sent with later requests. The typed and wanted words get extra weight in my personal word list.
-- **Safety net.** Known typos (seen twice or taught) are also applied to the model's answer, so a slip by the model does not undo something it already learned.
-
-#### Fixed
-- **The better model was too expensive.** Sonnet (v1.3) fixed more, but cost about 20 times as much per message. Switched back to Claude Haiku and made up the quality gap with the stronger instructions, Teach and the safety net.
-
-### v1.3 · 22 Nov 2026 · Decoding badly garbled words
-`a81e6bc`, `424a565`
-
-#### Fixed
-- **Results were "super off" on my fast typing.**
-  Noticed: heavily garbled words were left standing in my WhatsApp messages.
-  Cause: the log showed the round trip worked; the model itself left words like "supe nhaeette" uncorrected.
-  Fix: stronger instructions: decode garbled, split and fused words, always write German umlauts for ae/oe/ue, keep my all-lowercase style fully (no added capitals or commas), never expand abbreviations. Model switched to Claude Sonnet for this round.
-- **My own names got "corrected".** A personal names list is now never touched.
-- **Pasting back could land in the wrong place** when the text was grabbed with select-all. Paste now selects all again first.
-- **Real words were being learned as typos.** A typo is only learned when the correction is a real word.
-
-### v1.2 · 22 Nov 2026 · "When I click the button nothing happens"
-`ad5c814`
-
-#### Fixed
-- **Clicking the Untangle button seemed to do nothing.**
-  Cause: the app gave no sign of what it was doing, so "nothing to fix", "still working" and a real failure all looked the same. In Chrome it could not see the text box at all.
-  Fix: every click now answers with a small note ("Fixed 3 things", "Nothing to fix", "Still working…"). A diary log records each step (never the text itself) so silent cases can be traced. Chrome and other Chrome-based browsers are asked to expose their text boxes, and the request is retried instead of tried once.
-
-#### Added
-- **It learns my recurring typos.** One-word typos that are not real English or German words are saved with what I meant, sent to the model as hints and applied offline once seen twice. Real words like their/there are never learned.
-
-### v1.1 · 22 Nov 2026 · Ownership
-`82235ae`, `a7ccd82`
+### v1.0 to v1.4 · 22 Nov 2026
+Commits: `5fdd4e7`, `a81e6bc`, `424a565`, `ad5c814`, `82235ae`, `a7ccd82`, `74d7e23`
 
 - Ownership notice added to the code and shown at the bottom of the panel.
-
-### v1.0 · 22 Nov 2026 · First release
-`74d7e23`
-
 This first public version already carried a round of fixes from testing it during the day:
-
 - **Untangle was missing from the right-click Services menu**, although macOS had it registered.
   Cause: a service without a required context is switched off by default.
   Fix: added the missing setting. Confirmed: Untangle then showed under Services.
@@ -196,3 +150,21 @@ This first public version already carried a round of fixes from testing it durin
 - **It stopped correcting after a rebuild.** Cause: the rebuild dropped the Accessibility permission. The app now restarts itself once the permission is given again.
 - **Hard dictionary corrections broke my mixed German and English.** With a key present, Untangle never falls back to the plain dictionary; the AI judges, and mixing languages in one sentence is treated as deliberate. If the AI fails, nothing is changed and it says so.
 - **The plain menu looked basic.** Replaced with a dark panel with mode, fix counter and settings.
+
+#### Added
+- **Teach.** After I correct Untangle's result by hand, I right-click or hold the squiggle and pick "Teach". Untangle compares its own result with my version and keeps each difference as a lesson that is sent with later requests. The typed and wanted words get extra weight in my personal word list.
+- **Safety net.** Known typos (seen twice or taught) are also applied to the model's answer, so a slip by the model does not undo something it already learned.
+- **It learns my recurring typos.** One-word typos that are not real English or German words are saved with what I meant, sent to the model as hints and applied offline once seen twice. Real words like their/there are never learned.
+
+#### Fixed
+- **The better model was too expensive.** Sonnet (v1.3) fixed more, but cost about 20 times as much per message. Switched back to Claude Haiku and made up the quality gap with the stronger instructions, Teach and the safety net.
+- **Results were "super off" on my fast typing.**
+  Noticed: heavily garbled words were left standing in my WhatsApp messages.
+  Cause: the log showed the round trip worked; the model itself left words like "supe nhaeette" uncorrected.
+  Fix: stronger instructions: decode garbled, split and fused words, always write German umlauts for ae/oe/ue, keep my all-lowercase style fully (no added capitals or commas), never expand abbreviations. Model switched to Claude Sonnet for this round.
+- **My own names got "corrected".** A personal names list is now never touched.
+- **Pasting back could land in the wrong place** when the text was grabbed with select-all. Paste now selects all again first.
+- **Real words were being learned as typos.** A typo is only learned when the correction is a real word.
+- **Clicking the Untangle button seemed to do nothing.**
+  Cause: the app gave no sign of what it was doing, so "nothing to fix", "still working" and a real failure all looked the same. In Chrome it could not see the text box at all.
+  Fix: every click now answers with a small note ("Fixed 3 things", "Nothing to fix", "Still working…"). A diary log records each step (never the text itself) so silent cases can be traced. Chrome and other Chrome-based browsers are asked to expose their text boxes, and the request is retried instead of tried once.
